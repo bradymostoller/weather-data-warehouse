@@ -1,0 +1,13 @@
+cities:
+  - name: Phoenix
+    latitude: 33.4484
+    longitude: -112.0740
+  - name: Tucson
+    latitude: 32.2226
+    longitude: -110.9747
+  - name: Flagstaff
+    latitude: 35.1983
+    longitude: -111.6513
+  - name: Yuma
+    latitude: 32.6927
+    longitude: -114.6277
