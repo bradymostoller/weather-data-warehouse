@@ -1,0 +1,18 @@
+name: weather_dw
+version: "1.0.0"
+profile: weather_dw
+
+model-paths: ["models"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+vars:
+  bronze_root: "../data/bronze"      # where the raw JSON lives, relative to dbt/
+
+models:
+  weather_dw:
+    staging:
+      +materialized: table           # silver: stored as tables
+    marts:
+      +materialized: table           # gold (Phase 4)

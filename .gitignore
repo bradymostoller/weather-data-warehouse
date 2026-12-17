@@ -10,3 +10,5 @@ dbt/logs/
 dbt/dbt_packages/
 logs/
 .env
+dbt/.user.yml
+.DS_Store

@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_open_meteo__weather
+    description: "Silver hourly weather. Grain: one row per city per hour (UTC). Forecast hours removed."
+    columns:
+      - name: city_name
+        description: "City name from config/cities.yaml."
+      - name: observed_at_utc
+        description: "Start of the hour the reading covers, in UTC."
+      - name: temperature_c
+        description: "Air temperature 2 m above ground, degrees Celsius."
+      - name: relative_humidity_pct
+        description: "Relative humidity 2 m above ground, percent."
+      - name: apparent_temperature_c
+        description: "Feels-like temperature, degrees Celsius."
+      - name: precipitation_mm
+        description: "Precipitation during the hour, millimeters."
+      - name: wind_speed_kmh
+        description: "Wind speed 10 m above ground, km/h."
+      - name: weather_code
+        description: "WMO weather condition code."
+      - name: ingested_at_utc
+        description: "When the source file was pulled from the API, in UTC."
+
+  - name: stg_open_meteo__air_quality
+    description: "Silver hourly air quality. Grain: one row per city per hour (UTC). Forecast hours removed."
+    columns:
+      - name: city_name
+        description: "City name from config/cities.yaml."
+      - name: observed_at_utc
+        description: "Start of the hour the reading covers, in UTC."
+      - name: pm2_5_ugm3
+        description: "Fine particulate matter (PM2.5), micrograms per cubic meter."
+      - name: pm10_ugm3
+        description: "Particulate matter (PM10), micrograms per cubic meter."
+      - name: ozone_ugm3
+        description: "Ozone, micrograms per cubic meter."
+      - name: us_aqi
+        description: "US Air Quality Index (0-500; higher is worse)."
+      - name: ingested_at_utc
+        description: "When the source file was pulled from the API, in UTC."
