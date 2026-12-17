@@ -40,11 +40,16 @@ def no_sleep(monkeypatch):
 
 
 def test_bronze_path_is_deterministic(tmp_path):
-    assert bronze_path("weather", PHX, DAY, tmp_path) == tmp_path / "weather" / "dt=2026-12-14" / "phoenix.json"
+    assert (
+        bronze_path("weather", PHX, DAY, tmp_path)
+        == tmp_path / "weather" / "dt=2026-12-14" / "phoenix.json"
+    )
 
 
 def test_retries_temporary_errors_then_succeeds():
-    session = FakeSession([FakeResponse(429), FakeResponse(503), FakeResponse(200, {"hourly": {}})])
+    session = FakeSession(
+        [FakeResponse(429), FakeResponse(503), FakeResponse(200, {"hourly": {}})]
+    )
     _, payload = open_meteo.fetch_day("weather", PHX, DAY, session=session)
     assert session.calls == 3
     assert payload == {"hourly": {}}
@@ -67,4 +72,4 @@ def test_landing_twice_overwrites_instead_of_duplicating(tmp_path):
     land("weather", PHX, DAY, {}, {"hourly": {"time": [1]}}, root=tmp_path)
     land("weather", PHX, DAY, {}, {"hourly": {"time": [2]}}, root=tmp_path)
     files = list(tmp_path.rglob("*.json*"))
-    assert len(files) == 1                     
+    assert len(files) == 1
