@@ -8,11 +8,14 @@ seed-paths: ["seeds"]
 macro-paths: ["macros"]
 
 vars:
-  bronze_root: "../data/bronze"      # where the raw JSON lives, relative to dbt/
+  bronze_root: "../data/bronze"
 
 models:
   weather_dw:
     staging:
-      +materialized: table           # silver: stored as tables
+      +materialized: table 
+    intermediate:
+      +materialized: view          
     marts:
-      +materialized: table           # gold (Phase 4)
+      +materialized: table
+

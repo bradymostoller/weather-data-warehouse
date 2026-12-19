@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: dim_city
+    description: "One row per city, plus an 'Unknown' row for unmatched facts."
+    columns:
+      - name: city_key
+        description: "Surrogate key: hash of city_name."
+      - name: local_timezone
+        description: "IANA timezone; Arizona does not observe daylight saving time."
+
+  - name: dim_date
+    description: "One row per calendar day, 2026-2027."
+    columns:
+      - name: date_key
+        description: "Date as an integer, YYYYMMDD."
+      - name: is_monsoon_season
+        description: "True from June 15 to September 30, Arizona's official monsoon season."
+
+  - name: fct_hourly_readings
+    description: "Weather and air quality. Grain: one row per city per hour. Incremental with a 2-day lookback."
+    columns:
+      - name: reading_key
+        description: "Surrogate key: hash of city_name and observed_at_utc."
+      - name: city_key
+        description: "Foreign key to dim_city."
+      - name: date_key
+        description: "Foreign key to dim_date, based on the Arizona local date."
+      - name: observed_at_local
+        description: "Start of the hour in Arizona local time (UTC-7)."
+      - name: aqi_category
+        description: "EPA category derived from us_aqi."
+
+  - name: agg_city_daily_summary
+    description: "Grain: one row per city per Arizona local day. Hottest hour, worst air quality and daily totals."
+    columns:
+      - name: hours_reported
+        description: "Number of hourly readings that day; 24 means complete."
+      - name: hottest_hour_local
+        description: "Local time of the day's highest temperature."
+      - name: worst_aqi_hour_local
+        description: "Local time of the day's highest US AQI."
+      - name: is_complete_day
+        description: "True when all 24 hours are present. Partial days happen at the edges of the loaded date range."
