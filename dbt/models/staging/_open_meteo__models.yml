@@ -3,19 +3,42 @@ version: 2
 models:
   - name: stg_open_meteo__weather
     description: "Silver hourly weather. Grain: one row per city per hour (UTC). Forecast hours removed."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [city_name, observed_at_utc]
     columns:
       - name: city_name
         description: "City name from config/cities.yaml."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('cities')
+              field: city_name
       - name: observed_at_utc
         description: "Start of the hour the reading covers, in UTC."
+        data_tests: [not_null]
       - name: temperature_c
         description: "Air temperature 2 m above ground, degrees Celsius."
+        data_tests:
+          - dbt_utils.accepted_range:
+              min_value: -40
+              max_value: 60
+              config: {severity: warn}
       - name: relative_humidity_pct
         description: "Relative humidity 2 m above ground, percent."
+        data_tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100
+              config: {severity: warn}
       - name: apparent_temperature_c
         description: "Feels-like temperature, degrees Celsius."
       - name: precipitation_mm
         description: "Precipitation during the hour, millimeters."
+        data_tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              config: {severity: warn}
       - name: wind_speed_kmh
         description: "Wind speed 10 m above ground, km/h."
       - name: weather_code
@@ -25,11 +48,20 @@ models:
 
   - name: stg_open_meteo__air_quality
     description: "Silver hourly air quality. Grain: one row per city per hour (UTC). Forecast hours removed."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [city_name, observed_at_utc]
     columns:
       - name: city_name
         description: "City name from config/cities.yaml."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('cities')
+              field: city_name
       - name: observed_at_utc
         description: "Start of the hour the reading covers, in UTC."
+        data_tests: [not_null]
       - name: pm2_5_ugm3
         description: "Fine particulate matter (PM2.5), micrograms per cubic meter."
       - name: pm10_ugm3
@@ -38,5 +70,10 @@ models:
         description: "Ozone, micrograms per cubic meter."
       - name: us_aqi
         description: "US Air Quality Index (0-500; higher is worse)."
+        data_tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 500
+              config: {severity: warn}
       - name: ingested_at_utc
         description: "When the source file was pulled from the API, in UTC."

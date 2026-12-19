@@ -19,3 +19,7 @@ models:
     marts:
       +materialized: table
 
+data_tests:
+  weather_dw:
+    +store_failures: true
+

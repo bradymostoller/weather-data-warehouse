@@ -5,6 +5,10 @@ sources:
     description: "Raw Open-Meteo API responses, one JSON file per dataset, city and UTC day."
     meta:
       external_location: "read_json_auto('{{ var(\"bronze_root\") }}/{name}/*/*.json', union_by_name = true)"
+    loaded_at_field: "_ingested_at::timestamptz"
+    freshness:
+      warn_after: {count: 2, period: hour}
+      error_after: {count: 6, period: hour}
     tables:
       - name: weather
         description: "Hourly weather responses from the Open-Meteo forecast API."
