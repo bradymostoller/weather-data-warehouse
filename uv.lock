@@ -485,6 +485,18 @@ wheels = [
 ]
 
 [[package]]
+name = "jinja2-simple-tags"
+version = "0.6.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "jinja2" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d8/b7/a2c8a0c60e6f2cb0dbc5020b43df7b0dc9a8fae0767c2f72665a1c7b76c9/jinja2-simple-tags-0.6.1.tar.gz", hash = "sha256:54abf83883dcd13f8fd2ea2c42feeea8418df3640907bd5251dec5e25a6af0e3", size = 9849, upload-time = "2024-03-06T11:52:36.28Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/78/05/8fd074379bdfeb5ce1bccf4a8e23e004e1f238938724f743267759da94e3/jinja2_simple_tags-0.6.1-py2.py3-none-any.whl", hash = "sha256:7b7cfa92f6813a1e0f0b61b9efcab60e6793674753e1f784ff270542e80ae20f", size = 5817, upload-time = "2024-03-06T11:52:34.575Z" },
+]
+
+[[package]]
 name = "jsonschema"
 version = "4.26.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1536,6 +1548,21 @@ wheels = [
 ]
 
 [[package]]
+name = "sqlfluff-templater-dbt"
+version = "4.6.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dbt-core" },
+    { name = "jinja2-simple-tags" },
+    { name = "packaging" },
+    { name = "sqlfluff" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/2f/32/471d226bbb5161303161795f0fbf9cb94d1e34857b5959ba2774c83dd28e/sqlfluff_templater_dbt-4.6.0.tar.gz", hash = "sha256:9102f9a5649b08479fb9368bb3c2870791c131e19ae153d2981d9a9dc7a41a5b", size = 16399, upload-time = "2026-12-03T18:24:19.239Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/de/68/309afe1426fe4f09754733afc1b275587d8b23d6c9acb684f90c825de9f9/sqlfluff_templater_dbt-4.6.0-py3-none-any.whl", hash = "sha256:84a1284e479d42ae5101a870e58ffe88b3e1a591b09f9138033bc07249214a47", size = 15883, upload-time = "2026-12-03T18:24:18.429Z" },
+]
+
+[[package]]
 name = "sqlglot"
 version = "30.40.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1647,6 +1674,7 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
     { name = "sqlfluff" },
+    { name = "sqlfluff-templater-dbt" },
 ]
 
 [package.metadata]
@@ -1662,6 +1690,7 @@ dev = [
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.7" },
     { name = "sqlfluff", specifier = ">=4.6.0" },
+    { name = "sqlfluff-templater-dbt", specifier = ">=4.6.0" },
 ]
 
 [[package]]

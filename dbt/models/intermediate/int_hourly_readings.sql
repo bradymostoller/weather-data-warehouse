@@ -8,8 +8,6 @@ air as (
 
 joined as (
     select
-        coalesce(w.city_name, a.city_name)             as city_name,
-        coalesce(w.observed_at_utc, a.observed_at_utc) as observed_at_utc,
         w.temperature_c,
         w.relative_humidity_pct,
         w.apparent_temperature_c,
@@ -19,11 +17,14 @@ joined as (
         a.pm2_5_ugm3,
         a.pm10_ugm3,
         a.ozone_ugm3,
-        a.us_aqi
-    from weather w
-    full outer join air a
-        on  w.city_name = a.city_name
-        and w.observed_at_utc = a.observed_at_utc
+        a.us_aqi,
+        coalesce(w.city_name, a.city_name) as city_name,
+        coalesce(w.observed_at_utc, a.observed_at_utc) as observed_at_utc
+    from weather as w
+    full outer join air as a
+        on
+            w.city_name = a.city_name
+            and w.observed_at_utc = a.observed_at_utc
 )
 
 select

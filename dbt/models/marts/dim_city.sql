@@ -15,4 +15,8 @@ union all
 
 select
     {{ dbt_utils.generate_surrogate_key(["'unknown'"]) }},
-    'Unknown', null, null, null, 'UTC'
+    'Unknown',
+    null,
+    null,
+    null,
+    'UTC'

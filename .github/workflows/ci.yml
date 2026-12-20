@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DUCKDB_PATH: /tmp/ci.duckdb
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies (exactly as locked)
+        run: uv sync --locked
+
+      - name: Lint Python
+        run: uv run ruff check .
+
+      - name: Python unit tests
+        run: uv run pytest -v
+
+      - name: Install dbt packages
+        working-directory: dbt
+        run: uv run dbt deps
+
+      - name: Lint SQL
+        working-directory: dbt
+        run: uv run sqlfluff lint models
+
+      - name: Build and test the warehouse on fixture data
+        working-directory: dbt
+        run: uv run dbt build --vars '{"bronze_root": "../tests/fixtures/bronze"}'
