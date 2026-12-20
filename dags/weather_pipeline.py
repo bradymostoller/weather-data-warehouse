@@ -8,6 +8,7 @@ from airflow.sdk import DAG
 
 PROJECT = "/opt/project"
 VENV = "/home/airflow/pipeline-venv/bin"
+DBT_FLAGS = "--target-path /tmp/dbt_target --log-path /tmp/dbt_logs"
 
 
 def notify_failure(context):
@@ -54,13 +55,13 @@ def build_dag(dag_id: str, schedule: str, description: str) -> DAG:
 
         freshness = BashOperator(
             task_id="dbt_source_freshness",
-            bash_command=f"cd {PROJECT}/dbt && {VENV}/dbt source freshness",
+            bash_command=f"cd {PROJECT}/dbt && {VENV}/dbt source freshness {DBT_FLAGS}",
             pool="duckdb",
         )
 
         build = BashOperator(
             task_id="dbt_build",
-            bash_command=f"cd {PROJECT}/dbt && {VENV}/dbt build",
+            bash_command=f"cd {PROJECT}/dbt && {VENV}/dbt build {DBT_FLAGS}",
             pool="duckdb",
         )
 
